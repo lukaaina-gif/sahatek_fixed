@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحتك | نربطك بالرعاية التي تستحقها</title>
+<meta name="description" content="صحتك: منظومة رقمية تربط المريض بالطبيب والمخبر عبر واتساب، بالدارجة والفصحى.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">صحتك <small>Sehtak</small></a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="#services">الخدمات</a>
+    <a href="#how">كيف تعمل</a>
+    <a href="#join" class="btn small">انضم إلينا</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <h1>نربطك بالرعاية التي تستحقها</h1>
+    <p>موعد عند الطبيب، شرح وصفتك، ونتائج تحاليلك، كلها في محادثة واتساب واحدة، بالدارجة الجزائرية. بلا طوابير وبلا أوراق.</p>
+    <a href="#join" class="btn">سجّل اهتمامك</a>
+  </div>
+
+  <div class="phone" aria-label="مثال على محادثة مع صحتك">
+    <div class="phone-bar">صحتك</div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="quick" id="quick"></div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <h2>خمس خدمات في مكان واحد</h2>
+  <div class="tabs">
+    <div class="tablist" role="tablist" aria-label="الخدمات">
+      <button role="tab" aria-selected="true" aria-controls="panel" id="t0">تعريب المصطلحات والوصفات</button>
+      <button role="tab" aria-selected="false" aria-controls="panel" id="t1">المواعيد والتذكير</button>
+      <button role="tab" aria-selected="false" aria-controls="panel" id="t2">الإحالات والتحاليل</button>
+      <button role="tab" aria-selected="false" aria-controls="panel" id="t3">مجتمع المرضى</button>
+      <button role="tab" aria-selected="false" aria-controls="panel" id="t4">استشارات الطبيب</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel" tabindex="0" aria-labelledby="t0">
+      <h3 id="p-title"></h3>
+      <p id="p-text"></p>
+      <ul id="p-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <h2>رحلتك في خمس خطوات</h2>
+  <ol>
+    <li><b>الحجز</b> برسالة على واتساب.</li>
+    <li><b>التذكير</b> قبل الموعد.</li>
+    <li><b>التحويل</b> إلى طبيب أخصائي عند الحاجة.</li>
+    <li><b>التحاليل</b> تصل مباشرة من المخبر إلى ملفك.</li>
+    <li><b>الدواء</b>: تصوّر وصفتك فتحصل على شرح وجدول تذكير.</li>
+  </ol>
+  <p class="privacy">بياناتك مشفرة، ولا تُشارك إلا بموافقتك.</p>
+</section>
+
+<section id="join" class="join">
+  <h2>كن من أوائل المستخدمين</h2>
+  <p>اترك بريدك أو رقمك وسنتواصل معك عند انطلاق التجربة.</p>
+  <form id="form" novalidate>
+    <label for="who">البريد الإلكتروني أو رقم الهاتف</label>
+    <div class="row">
+      <input id="who" name="who" type="text" autocomplete="email" required>
+      <button class="btn" type="submit">أرسل</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>صحتك لا تغني عن استشارة الطبيب المختص. المعلومات المعروضة للتوعية والتبسيط فقط.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

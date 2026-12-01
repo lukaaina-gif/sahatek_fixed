@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحتك | التعريب والمواعيد</title>
+<meta name="theme-color" content="#1f3556">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f9d92'/%3E%3Cpath d='M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#ar" aria-label="صحتك">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f9d92"/><path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z" fill="#fff"/></svg>
+      <span>صحتك</span>
+    </a>
+    <nav class="tabs" aria-label="الخدمات">
+      <button class="tab" data-tab="ar" aria-selected="true">تعريب الوصفة</button>
+      <button class="tab" data-tab="ap" aria-selected="false">المواعيد والتذكير</button>
+    </nav>
+    <div class="user" id="userbox" hidden><span id="who"></span><button class="link" id="go-out">خروج</button></div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Arabization ============ -->
+<section class="view" id="view-ar" aria-labelledby="h-ar">
+  <div class="intro">
+    <h1 id="h-ar">افهم وصفتك الطبية</h1>
+    <p>الصق نص الوصفة كما كتبها الطبيب، وسنشرح لك الأدوية والجرعات بالعربية والدارجة.</p>
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <label for="rx" class="field-label">نص الوصفة</label>
+      <textarea id="rx" rows="7" placeholder="Paracétamol 1 cp x 3/j après les repas pendant 5 jours"></textarea>
+      <div class="actions">
+        <button class="btn primary" id="go-ar">عرّب الوصفة</button>
+        <button class="btn ghost" id="ex" type="button">جرّب مثالًا</button>
+      </div>
+      <p class="msg" id="ar-msg" role="status"></p>
+    </div>
+
+    <div class="card result-card">
+      <div class="empty" id="ar-empty">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>
+        <p>ستظهر هنا الوصفة بالعربية بعد التعريب.</p>
+      </div>
+      <div id="ar-out" hidden>
+        <h2 class="card-title">الوصفة بالعربية</h2>
+        <p class="result" id="ar-text"></p>
+        <ul id="ar-dose" class="chips"></ul>
+        <h3 class="sub">الأدوية</h3>
+        <ul id="ar-meds" class="rows"></ul>
+        <h3 class="sub">المصطلحات</h3>
+        <dl id="ar-terms" class="terms"></dl>
+        <p class="note" id="ar-unknown"></p>
+      </div>
+    </div>
+  </div>
+  <p class="disclaimer">التعريب للتوعية والتبسيط فقط، ولا يغني عن استشارة الطبيب أو الصيدلي.</p>
+</section>
+
+<!-- ============ Appointments ============ -->
+<section class="view" id="view-ap" aria-labelledby="h-ap" hidden>
+  <div class="intro">
+    <h1 id="h-ap">مواعيدك وتذكيراتك</h1>
+    <p>احجز عند الطبيب دون طابور، وسنذكّرك بالموعد وبأوقات أدويتك.</p>
+  </div>
+
+  <div class="card narrow" id="login-box">
+    <h2 class="card-title">تسجيل الدخول</h2>
+    <div class="grid">
+      <div><label for="email" class="field-label">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" dir="ltr"></div>
+      <div><label for="pass" class="field-label">كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr"></div>
+    </div>
+    <div id="reg" hidden>
+      <div class="grid">
+        <div><label for="rname" class="field-label">الاسم الكامل</label><input id="rname" type="text" autocomplete="name"></div>
+        <div><label for="rphone" class="field-label">الهاتف (لإرسال التذكير)</label><input id="rphone" type="tel" autocomplete="tel" dir="ltr"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="go-login">دخول</button>
+      <button class="btn ghost" id="go-reg" hidden>أنشئ الحساب</button>
+      <button class="link" id="show-reg" type="button">ليس لديك حساب؟ سجّل الآن</button>
+    </div>
+    <p class="msg" id="login-msg" role="status"></p>
+  </div>
+
+  <div class="split" id="member" hidden>
+    <div class="card">
+      <h2 class="card-title">حجز موعد</h2>
+      <ol class="steps">
+        <li>
+          <h3>اختر الطبيب والتاريخ</h3>
+          <div class="grid">
+            <div><label for="doc" class="field-label">الطبيب</label><select id="doc"></select></div>
+            <div><label for="day" class="field-label">التاريخ</label><input id="day" type="date"></div>
+          </div>
+          <button class="btn soft" id="go-slots">عرض الأوقات المتاحة</button>
+        </li>
+        <li>
+          <h3>اختر الوقت</h3>
+          <div id="slots" class="slots" role="group" aria-label="الأوقات المتاحة"></div>
+        </li>
+        <li>
+          <h3>أكّد الحجز</h3>
+          <label for="reason" class="field-label">سبب الزيارة (اختياري)</label>
+          <input id="reason" type="text" maxlength="300">
+          <button class="btn primary" id="go-book">احجز الموعد</button>
+          <p class="msg" id="ap-msg" role="status"></p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h2 class="card-title">مواعيدي</h2>
+        <ul id="mine" class="items"></ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">تذكير بالدواء</h2>
+        <label for="drug" class="field-label">اسم الدواء</label>
+        <input id="drug" type="text">
+        <div class="grid">
+          <div><label for="times" class="field-label">الأوقات</label><input id="times" type="text" placeholder="08:00, 20:00" dir="ltr"></div>
+          <div><label for="until" class="field-label">آخر يوم (اختياري)</label><input id="until" type="date"></div>
+        </div>
+        <button class="btn primary" id="go-med">فعّل التذكير</button>
+        <p class="msg" id="med-msg" role="status"></p>
+        <ul id="meds" class="items"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">آخر الإشعارات</h2>
+          <button class="btn soft small" id="go-notes">تحديث</button>
+        </div>
+        <ul id="notes" class="items"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">صحتك: نربطك بالرعاية التي تستحقها.</footer>
+<script src="app.js"></script>
+</body>
+</html>
